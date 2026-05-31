@@ -1,0 +1,2163 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Книга рекордов Маши 2026</title>
+  <meta name="description" content="Личный дневник воспоминаний Маши за прошедший год">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Caveat:wght@500;600;700&family=Nunito:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --paper: #f8f5f0;
+      --paper-2: #f4efe7;
+      --cream: #fffaf1;
+      --ink: #2b2b2b;
+      --muted: #756d64;
+      --line: rgba(82, 63, 45, .14);
+      --rose: #d8a8a5;
+      --rose-dark: #9d6461;
+      --brown: #8f6a4d;
+      --beige: #dfc9ac;
+      --shadow: 0 24px 70px rgba(94, 72, 48, .16);
+      --radius: 26px;
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    html {
+      scroll-behavior: smooth;
+      background: var(--paper);
+    }
+
+    body {
+      margin: 0;
+      color: var(--ink);
+      background:
+        radial-gradient(circle at 12% 8%, rgba(216, 168, 165, .24), transparent 28rem),
+        radial-gradient(circle at 82% 22%, rgba(223, 201, 172, .32), transparent 24rem),
+        linear-gradient(180deg, var(--paper), var(--paper-2) 48%, var(--paper));
+      font-family: Nunito, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+      letter-spacing: 0;
+    }
+
+    body::before {
+      content: "";
+      position: fixed;
+      inset: 0;
+      z-index: -2;
+      opacity: .23;
+      background-image:
+        linear-gradient(rgba(143, 106, 77, .12) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(143, 106, 77, .08) 1px, transparent 1px);
+      background-size: 34px 34px;
+      pointer-events: none;
+    }
+
+    button,
+    input,
+    textarea {
+      font: inherit;
+    }
+
+    button {
+      cursor: pointer;
+    }
+
+    img {
+      display: block;
+      max-width: 100%;
+    }
+
+    h1,
+    h2,
+    h3,
+    p {
+      margin: 0;
+    }
+
+    .page {
+      position: relative;
+      overflow: hidden;
+    }
+
+    .float {
+      position: fixed;
+      z-index: -1;
+      width: 180px;
+      height: 180px;
+      border-radius: 48% 52% 45% 55%;
+      background: rgba(216, 168, 165, .18);
+      filter: blur(2px);
+      animation: drift 18s ease-in-out infinite alternate;
+      pointer-events: none;
+    }
+
+    .float.one {
+      top: 18%;
+      left: -70px;
+    }
+
+    .float.two {
+      right: -80px;
+      bottom: 14%;
+      width: 220px;
+      height: 220px;
+      background: rgba(223, 201, 172, .22);
+      animation-duration: 22s;
+      animation-delay: -4s;
+    }
+
+    .hero {
+      min-height: 100dvh;
+      display: grid;
+      align-items: end;
+      padding: 20px;
+    }
+
+    .hero-card {
+      position: relative;
+      width: min(1120px, 100%);
+      min-height: calc(100dvh - 40px);
+      margin: 0 auto;
+      overflow: hidden;
+      border: 1px solid rgba(255, 255, 255, .62);
+      border-radius: 34px;
+      background: #3f3027;
+      box-shadow: var(--shadow);
+      isolation: isolate;
+    }
+
+    @supports (animation-timeline: scroll()) {
+      .hero-card {
+        animation: coverParallax linear both;
+        animation-timeline: scroll(root);
+        animation-range: 0 46dvh;
+      }
+    }
+
+    .hero-photo {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      transform: scale(1.04);
+      filter: saturate(.95) contrast(.96);
+    }
+
+    .hero-card::after {
+      content: "";
+      position: absolute;
+      inset: 0;
+      z-index: 1;
+      background:
+        linear-gradient(180deg, rgba(36, 29, 25, .18), rgba(36, 29, 25, .76)),
+        radial-gradient(circle at 72% 18%, rgba(248, 245, 240, .25), transparent 22rem);
+    }
+
+    .hero-content {
+      position: relative;
+      z-index: 2;
+      display: grid;
+      align-content: end;
+      min-height: calc(100dvh - 40px);
+      padding: clamp(28px, 6vw, 72px);
+      color: #fffaf1;
+    }
+
+    .date-note,
+    .section-kicker,
+    .save-note {
+      font-family: Caveat, cursive;
+      font-weight: 700;
+    }
+
+    .date-note {
+      width: fit-content;
+      margin-bottom: 14px;
+      padding: 8px 16px;
+      border: 1px solid rgba(255, 250, 241, .46);
+      border-radius: 999px;
+      background: rgba(255, 250, 241, .16);
+      color: rgba(255, 250, 241, .94);
+      font-size: clamp(26px, 6vw, 36px);
+      backdrop-filter: blur(14px);
+    }
+
+    .hero h1 {
+      max-width: 780px;
+      font-family: Caveat, cursive;
+      font-size: clamp(58px, 13vw, 116px);
+      line-height: .88;
+      font-weight: 700;
+      text-wrap: balance;
+      text-shadow: 0 18px 48px rgba(0, 0, 0, .32);
+    }
+
+    .hero-subtitle {
+      margin-top: 16px;
+      color: rgba(255, 250, 241, .88);
+      font-size: clamp(20px, 4.8vw, 30px);
+      font-weight: 500;
+      line-height: 1.25;
+    }
+
+    .open-book {
+      width: fit-content;
+      min-height: 50px;
+      margin-top: 32px;
+      padding: 14px 22px;
+      border: 0;
+      border-radius: 999px;
+      background: #fff7e8;
+      color: #523d30;
+      box-shadow: 0 16px 36px rgba(20, 13, 8, .22);
+      font-weight: 700;
+      transition: transform .25s ease, box-shadow .25s ease;
+    }
+
+    .open-book:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 20px 44px rgba(20, 13, 8, .28);
+    }
+
+    .open-book:active {
+      transform: translateY(1px);
+    }
+
+    .container {
+      width: min(1040px, calc(100% - 36px));
+      margin: 0 auto;
+    }
+
+    .section {
+      position: relative;
+      padding: clamp(72px, 11vw, 128px) 0;
+    }
+
+    .intro {
+      min-height: 80dvh;
+      display: grid;
+      place-items: center;
+      text-align: center;
+    }
+
+    .intro-card {
+      position: relative;
+      max-width: 760px;
+      padding: clamp(34px, 7vw, 70px);
+      border: 1px solid rgba(255, 255, 255, .74);
+      border-radius: var(--radius);
+      background:
+        linear-gradient(135deg, rgba(255, 255, 255, .74), rgba(255, 250, 241, .58)),
+        var(--cream);
+      box-shadow: var(--shadow);
+    }
+
+    .intro-card::before {
+      content: "";
+      position: absolute;
+      top: 18px;
+      left: 28px;
+      right: 28px;
+      height: 1px;
+      background: rgba(143, 106, 77, .18);
+    }
+
+    .section-kicker {
+      display: block;
+      color: var(--rose-dark);
+      font-size: clamp(27px, 6vw, 40px);
+      line-height: 1;
+    }
+
+    .intro p {
+      margin-top: 18px;
+      font-size: clamp(22px, 4.8vw, 36px);
+      line-height: 1.35;
+      font-weight: 500;
+      text-wrap: balance;
+    }
+
+    .section-header {
+      display: grid;
+      gap: 12px;
+      max-width: 760px;
+      margin-bottom: 30px;
+    }
+
+    .section h2 {
+      font-family: Caveat, cursive;
+      color: #3d312a;
+      font-size: clamp(46px, 10vw, 76px);
+      line-height: .95;
+      font-weight: 700;
+      text-wrap: balance;
+    }
+
+    .section-header p {
+      color: var(--muted);
+      font-size: 18px;
+      line-height: 1.55;
+    }
+
+    .ratings {
+      display: grid;
+      gap: 0;
+      padding: clamp(22px, 5vw, 34px);
+      border: 1px solid rgba(255, 255, 255, .7);
+      border-radius: 34px;
+      background:
+        radial-gradient(circle at 95% 8%, rgba(216, 168, 165, .18), transparent 18rem),
+        rgba(255, 250, 241, .78);
+      box-shadow: 0 28px 80px rgba(94, 72, 48, .14);
+    }
+
+    .rating-row {
+      display: grid;
+      grid-template-columns: minmax(132px, 230px) minmax(0, 1fr) 64px;
+      align-items: center;
+      gap: 22px;
+      padding: 24px 0;
+      border-bottom: 1px solid var(--line);
+    }
+
+    .rating-row:last-child {
+      border-bottom: 0;
+    }
+
+    .rating-row label {
+      font-size: clamp(17px, 2.1vw, 22px);
+      font-weight: 700;
+      color: #4c4038;
+    }
+
+    input[type="range"] {
+      --value: 44.44%;
+      appearance: none;
+      -webkit-appearance: none;
+      width: 100%;
+      height: 34px;
+      margin: 0;
+      border-radius: 999px;
+      background:
+        linear-gradient(90deg, rgba(157, 100, 97, .78) 0 var(--value), rgba(224, 213, 199, .85) var(--value) 100%);
+      outline: 0;
+      cursor: pointer;
+      box-shadow:
+        inset 0 0 0 13px rgba(255, 250, 241, .88),
+        inset 0 0 0 14px rgba(143, 106, 77, .13);
+      transition: filter .2s ease;
+    }
+
+    input[type="range"]:hover {
+      filter: saturate(1.08);
+    }
+
+    input[type="range"]:focus-visible {
+      box-shadow:
+        inset 0 0 0 13px rgba(255, 250, 241, .88),
+        inset 0 0 0 14px rgba(143, 106, 77, .13),
+        0 0 0 4px rgba(216, 168, 165, .24);
+    }
+
+    input[type="range"]::-webkit-slider-runnable-track {
+      height: 34px;
+      border-radius: 999px;
+      background: transparent;
+    }
+
+    input[type="range"]::-moz-range-track {
+      height: 34px;
+      border-radius: 999px;
+      background: transparent;
+    }
+
+    input[type="range"]::-webkit-slider-thumb {
+      -webkit-appearance: none;
+      width: 28px;
+      height: 28px;
+      margin-top: 3px;
+      border: 5px solid #fff8ec;
+      border-radius: 999px;
+      background:
+        radial-gradient(circle at 35% 30%, #fffaf1 0 3px, transparent 4px),
+        var(--rose-dark);
+      box-shadow:
+        0 9px 20px rgba(95, 62, 50, .24),
+        0 0 0 1px rgba(124, 85, 68, .18);
+      transition: transform .18s ease;
+    }
+
+    input[type="range"]::-moz-range-thumb {
+      width: 20px;
+      height: 20px;
+      border: 5px solid #fff8ec;
+      border-radius: 999px;
+      background: var(--rose-dark);
+      box-shadow:
+        0 9px 20px rgba(95, 62, 50, .24),
+        0 0 0 1px rgba(124, 85, 68, .18);
+      transition: transform .18s ease;
+    }
+
+    input[type="range"]:active::-webkit-slider-thumb {
+      transform: scale(1.08);
+    }
+
+    input[type="range"]:active::-moz-range-thumb {
+      transform: scale(1.08);
+    }
+
+    .rating-value {
+      display: grid;
+      place-items: center;
+      min-width: 62px;
+      min-height: 62px;
+      border: 1px solid rgba(216, 168, 165, .42);
+      border-radius: 999px;
+      background: rgba(255, 246, 232, .86);
+      color: var(--rose-dark);
+      font-size: 22px;
+      font-weight: 900;
+      box-shadow:
+        inset 0 1px 0 rgba(255, 255, 255, .8),
+        0 8px 18px rgba(94, 72, 48, .08);
+      transition: transform .22s ease, background .22s ease;
+    }
+
+    .rating-row.touched .rating-value,
+    .rating-row:hover .rating-value {
+      transform: scale(1.04);
+      background: #fff4e5;
+    }
+
+    .record-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 16px;
+    }
+
+    details.record-card {
+      overflow: hidden;
+      border: 1px solid rgba(255, 255, 255, .7);
+      border-radius: var(--radius);
+      background: rgba(255, 250, 241, .78);
+      box-shadow: 0 18px 46px rgba(94, 72, 48, .1);
+      transition: transform .25s ease, box-shadow .25s ease, background .25s ease;
+    }
+
+    details.record-card:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 24px 58px rgba(94, 72, 48, .15);
+    }
+
+    details.record-card[open] {
+      background: #fffaf1;
+    }
+
+    summary {
+      list-style: none;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 14px;
+      min-height: 86px;
+      padding: 22px;
+      color: #47382f;
+      font-weight: 800;
+      cursor: pointer;
+    }
+
+    summary::-webkit-details-marker {
+      display: none;
+    }
+
+    summary::after {
+      content: "+";
+      flex: 0 0 auto;
+      display: grid;
+      place-items: center;
+      width: 30px;
+      height: 30px;
+      border-radius: 999px;
+      background: rgba(216, 168, 165, .2);
+      color: var(--rose-dark);
+      font-weight: 900;
+      transition: transform .25s ease;
+    }
+
+    details[open] summary::after {
+      transform: rotate(45deg);
+    }
+
+    .record-body {
+      padding: 0 22px 22px;
+      animation: openCard .32s ease both;
+    }
+
+    textarea,
+    .book-title {
+      width: 100%;
+      border: 1px solid rgba(143, 106, 77, .2);
+      border-radius: 18px;
+      background: rgba(255, 255, 255, .7);
+      color: var(--ink);
+      outline: 0;
+      box-shadow: inset 0 1px 0 rgba(255, 255, 255, .8);
+      transition: border-color .2s ease, box-shadow .2s ease, background .2s ease;
+    }
+
+    textarea {
+      min-height: 150px;
+      padding: 16px 16px 18px;
+      resize: vertical;
+      line-height: 1.55;
+    }
+
+    textarea::placeholder,
+    .book-title::placeholder {
+      color: rgba(117, 109, 100, .68);
+    }
+
+    textarea:focus,
+    .book-title:focus {
+      border-color: rgba(157, 100, 97, .55);
+      background: #fffdf8;
+      box-shadow: 0 0 0 4px rgba(216, 168, 165, .18);
+    }
+
+    .dream-list {
+      display: grid;
+      gap: 18px;
+    }
+
+    .dream-item,
+    .letter-card,
+    .final-card {
+      border: 1px solid rgba(255, 255, 255, .72);
+      border-radius: var(--radius);
+      background: rgba(255, 250, 241, .78);
+      box-shadow: 0 18px 46px rgba(94, 72, 48, .1);
+    }
+
+    .dream-item {
+      padding: clamp(18px, 4vw, 26px);
+    }
+
+    .dream-item label {
+      display: block;
+      margin-bottom: 12px;
+      color: #47382f;
+      font-size: 18px;
+      font-weight: 800;
+    }
+
+    .letter-section {
+      min-height: 100dvh;
+      display: grid;
+      align-items: center;
+    }
+
+    .letter-card {
+      position: relative;
+      padding: clamp(22px, 5vw, 44px);
+      background:
+        linear-gradient(90deg, rgba(255, 255, 255, .52) 29px, transparent 30px),
+        repeating-linear-gradient(180deg, transparent 0 42px, rgba(143, 106, 77, .11) 43px),
+        #fffaf1;
+    }
+
+    .letter-card h2 {
+      margin-bottom: 20px;
+      color: var(--rose-dark);
+      font-size: clamp(42px, 9vw, 72px);
+    }
+
+    .letter-card textarea {
+      min-height: clamp(420px, 62dvh, 680px);
+      border-color: transparent;
+      background: rgba(255, 255, 255, .48);
+      font-size: 18px;
+    }
+
+    .final-card {
+      display: grid;
+      gap: 20px;
+      padding: clamp(24px, 6vw, 54px);
+      background:
+        radial-gradient(circle at 88% 12%, rgba(216, 168, 165, .24), transparent 17rem),
+        #fffaf1;
+    }
+
+    .book-title {
+      min-height: 66px;
+      padding: 15px 18px;
+      font-size: 20px;
+      font-weight: 700;
+    }
+
+    .actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
+      align-items: center;
+    }
+
+    .save-button,
+    .pdf-button {
+      min-height: 50px;
+      padding: 13px 20px;
+      border-radius: 999px;
+      font-weight: 800;
+      transition: transform .2s ease, opacity .2s ease, box-shadow .2s ease;
+    }
+
+    .save-button {
+      border: 0;
+      background: #7c5544;
+      color: #fffaf1;
+      box-shadow: 0 14px 30px rgba(83, 55, 41, .22);
+      opacity: 0;
+      pointer-events: none;
+      transform: translateY(6px);
+    }
+
+    .save-button.visible {
+      opacity: 1;
+      pointer-events: auto;
+      transform: translateY(0);
+    }
+
+    .pdf-button {
+      display: none;
+      border: 1px solid rgba(124, 85, 68, .28);
+      background: rgba(255, 255, 255, .62);
+      color: #6b4638;
+      text-decoration: none;
+    }
+
+    .pdf-button.visible {
+      display: inline-flex;
+      align-items: center;
+    }
+
+    .save-button:hover {
+      transform: translateY(-2px);
+    }
+
+    .save-button:active {
+      transform: translateY(1px);
+    }
+
+    .save-note {
+      color: var(--rose-dark);
+      font-size: 27px;
+      opacity: 0;
+      transform: translateY(5px);
+      transition: opacity .25s ease, transform .25s ease;
+    }
+
+    .save-note.visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    .reveal {
+      opacity: 0;
+      transform: translateY(24px);
+      transition: opacity .7s ease, transform .7s ease;
+    }
+
+    .reveal.visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    .paper-mark {
+      position: absolute;
+      z-index: -1;
+      border: 1px solid rgba(143, 106, 77, .12);
+      border-radius: 24px;
+      background: rgba(255, 250, 241, .5);
+      transform: rotate(-5deg);
+      box-shadow: 0 18px 46px rgba(94, 72, 48, .08);
+      pointer-events: none;
+    }
+
+    .paper-mark.one {
+      top: 5%;
+      right: 4%;
+      width: 170px;
+      height: 120px;
+    }
+
+    .paper-mark.two {
+      bottom: 8%;
+      left: 2%;
+      width: 135px;
+      height: 160px;
+      transform: rotate(7deg);
+    }
+
+    .footer-space {
+      height: 46px;
+    }
+
+    .pdf-report {
+      display: none;
+    }
+
+    .pdf-render-root {
+      position: fixed;
+      left: -100000px;
+      top: 0;
+      z-index: -10;
+      width: 1240px;
+      background: #f8f5f0;
+      color: #2b2b2b;
+      font-family: Nunito, Arial, sans-serif;
+      pointer-events: none;
+    }
+
+    .album-page {
+      position: relative;
+      width: 1240px;
+      height: 1754px;
+      overflow: hidden;
+      padding: 78px;
+      background:
+        radial-gradient(circle at 14% 10%, rgba(216, 168, 165, .22), transparent 290px),
+        radial-gradient(circle at 86% 16%, rgba(223, 201, 172, .28), transparent 260px),
+        linear-gradient(180deg, #f8f5f0, #f4efe7);
+      isolation: isolate;
+    }
+
+    .album-page::before {
+      content: "";
+      position: absolute;
+      inset: 36px;
+      border: 2px solid rgba(143, 106, 77, .12);
+      border-radius: 34px;
+      pointer-events: none;
+    }
+
+    .album-page::after {
+      content: "";
+      position: absolute;
+      inset: 0;
+      opacity: .15;
+      background-image:
+        linear-gradient(rgba(143, 106, 77, .15) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(143, 106, 77, .08) 1px, transparent 1px);
+      background-size: 34px 34px;
+      pointer-events: none;
+    }
+
+    .album-content {
+      position: relative;
+      z-index: 2;
+      height: 100%;
+    }
+
+    .album-cover-content {
+      display: grid;
+      height: 100%;
+      place-items: center;
+      text-align: center;
+    }
+
+    .album-title {
+      margin: 0;
+      color: #6f4a3c;
+      font-family: Caveat, cursive;
+      font-size: 118px;
+      line-height: .9;
+      font-weight: 700;
+      text-wrap: balance;
+    }
+
+    .album-subtitle {
+      margin: 24px 0 0;
+      color: #4f453e;
+      font-size: 31px;
+      font-weight: 700;
+    }
+
+    .album-date,
+    .album-sign {
+      color: #7c5544;
+      font-family: Caveat, cursive;
+      font-size: 42px;
+      font-weight: 700;
+    }
+
+    .album-trophy {
+      margin-bottom: 30px;
+      font-size: 84px;
+      line-height: 1;
+    }
+
+    .album-sign {
+      position: absolute;
+      left: 0;
+      right: 0;
+      bottom: 0;
+      text-align: center;
+    }
+
+    .album-doodle {
+      position: absolute;
+      z-index: 1;
+      color: rgba(157, 100, 97, .34);
+      font-family: Caveat, cursive;
+      font-size: 58px;
+      font-weight: 700;
+    }
+
+    .album-doodle.one {
+      top: 124px;
+      left: 126px;
+      transform: rotate(-13deg);
+    }
+
+    .album-doodle.two {
+      right: 134px;
+      top: 210px;
+      transform: rotate(10deg);
+    }
+
+    .album-doodle.three {
+      left: 142px;
+      bottom: 210px;
+      transform: rotate(8deg);
+    }
+
+    .album-heading {
+      margin: 0 0 44px;
+      color: #6f4a3c;
+      font-family: Caveat, cursive;
+      font-size: 76px;
+      line-height: .96;
+      font-weight: 700;
+    }
+
+    .album-rating-list,
+    .album-card-list {
+      display: grid;
+      gap: 23px;
+    }
+
+    .album-rating {
+      padding: 24px 28px;
+      border: 2px solid rgba(143, 106, 77, .14);
+      border-radius: 24px;
+      background: rgba(255, 250, 241, .72);
+    }
+
+    .album-rating-name {
+      margin-bottom: 12px;
+      color: #4d4038;
+      font-size: 26px;
+      font-weight: 800;
+    }
+
+    .album-scale {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .album-cell {
+      width: 32px;
+      height: 20px;
+      border-radius: 5px;
+      background: #e5dbcf;
+    }
+
+    .album-cell.filled {
+      background: #9d6461;
+    }
+
+    .album-score {
+      margin-left: 16px;
+      color: #9d6461;
+      font-size: 24px;
+      font-weight: 900;
+    }
+
+    .album-card {
+      break-inside: avoid;
+      padding: 28px 31px;
+      border: 2px solid rgba(143, 106, 77, .14);
+      border-radius: 26px;
+      background: rgba(255, 250, 241, .76);
+      box-shadow: 0 16px 42px rgba(94, 72, 48, .08);
+    }
+
+    .album-card-title {
+      margin: 0 0 13px;
+      color: #4d4038;
+      font-size: 26px;
+      line-height: 1.22;
+      font-weight: 900;
+    }
+
+    .album-card-text {
+      margin: 0;
+      white-space: pre-wrap;
+      color: #5d524a;
+      font-size: 24px;
+      line-height: 1.46;
+      overflow-wrap: anywhere;
+    }
+
+    .album-letter {
+      display: grid;
+      align-content: center;
+      height: 1330px;
+      padding: 62px;
+      border: 2px solid rgba(143, 106, 77, .13);
+      border-radius: 28px;
+      background:
+        linear-gradient(90deg, rgba(255, 255, 255, .48) 54px, transparent 55px),
+        repeating-linear-gradient(180deg, transparent 0 56px, rgba(143, 106, 77, .12) 57px),
+        rgba(255, 250, 241, .75);
+    }
+
+    .album-final {
+      display: grid;
+      align-content: space-between;
+      height: 100%;
+      text-align: center;
+    }
+
+    .album-book-title {
+      margin: 42px auto 0;
+      max-width: 880px;
+      color: #6f4a3c;
+      font-family: Caveat, cursive;
+      font-size: 72px;
+      line-height: 1.04;
+      font-weight: 700;
+    }
+
+    .album-message {
+      margin: 0 auto;
+      max-width: 780px;
+      white-space: pre-wrap;
+      color: #4f453e;
+      font-size: 29px;
+      line-height: 1.48;
+      text-align: center;
+    }
+
+    @keyframes drift {
+      from {
+        transform: translate3d(0, 0, 0) rotate(0deg);
+      }
+      to {
+        transform: translate3d(22px, -26px, 0) rotate(9deg);
+      }
+    }
+
+    @keyframes openCard {
+      from {
+        opacity: 0;
+        transform: translateY(-8px);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+
+    @keyframes coverParallax {
+      to {
+        transform: translateY(28px);
+      }
+    }
+
+    @media (max-width: 760px) {
+      .hero {
+        padding: 10px;
+      }
+
+      .hero-card,
+      .hero-content {
+        min-height: calc(100dvh - 20px);
+      }
+
+      .hero-card {
+        border-radius: 28px;
+      }
+
+      .hero-content {
+        padding: 28px 22px;
+      }
+
+      .container {
+        width: min(100% - 24px, 1040px);
+      }
+
+      .section {
+        padding: 66px 0;
+      }
+
+      .intro {
+        min-height: 72dvh;
+      }
+
+      .rating-row {
+        grid-template-columns: 1fr 58px;
+        gap: 12px;
+        padding: 20px 0;
+      }
+
+      .rating-row input {
+        grid-column: 1 / -1;
+        grid-row: 2;
+      }
+
+      .record-grid {
+        grid-template-columns: 1fr;
+      }
+
+      summary {
+        min-height: 76px;
+        padding: 19px;
+      }
+
+      .record-body {
+        padding: 0 19px 19px;
+      }
+
+      textarea {
+        min-height: 136px;
+      }
+
+      .letter-card textarea {
+        min-height: 58dvh;
+      }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      *,
+      *::before,
+      *::after {
+        scroll-behavior: auto !important;
+        animation-duration: .01ms !important;
+        animation-iteration-count: 1 !important;
+        transition-duration: .01ms !important;
+      }
+    }
+
+    @media print {
+      @page {
+        size: A4;
+        margin: 14mm;
+      }
+
+      html,
+      body {
+        width: auto;
+        height: auto;
+        background: #fffaf1 !important;
+      }
+
+      .page {
+        display: none !important;
+      }
+
+      .pdf-report {
+        display: block;
+        color: #2b2b2b;
+        background: #fffaf1;
+        font-family: Nunito, Arial, sans-serif;
+      }
+
+      .pdf-cover,
+      .pdf-section {
+        page-break-after: always;
+        padding: 8mm 6mm;
+      }
+
+      .pdf-section:last-child {
+        page-break-after: auto;
+      }
+
+      .pdf-cover {
+        min-height: 245mm;
+        display: grid;
+        align-content: end;
+        border: 1px solid rgba(143, 106, 77, .22);
+        border-radius: 18px;
+        background:
+          linear-gradient(180deg, rgba(255, 250, 241, .28), rgba(255, 250, 241, .95)),
+          var(--pdf-photo, none);
+        background-size: cover;
+        background-position: center;
+      }
+
+      .pdf-cover h1,
+      .pdf-section h2 {
+        font-family: Caveat, cursive;
+        color: #6f4a3c;
+      }
+
+      .pdf-cover h1 {
+        max-width: 145mm;
+        font-size: 58pt;
+        line-height: .9;
+        margin: 0 0 6mm;
+      }
+
+      .pdf-cover p {
+        margin: 0;
+        font-size: 16pt;
+        color: #4f453e;
+      }
+
+      .pdf-date {
+        width: fit-content;
+        margin-bottom: 7mm;
+        padding: 2mm 6mm;
+        border: 1px solid rgba(143, 106, 77, .22);
+        border-radius: 999px;
+        color: #6f4a3c;
+        font-family: Caveat, cursive;
+        font-size: 22pt;
+        font-weight: 700;
+      }
+
+      .pdf-section h2 {
+        margin: 0 0 7mm;
+        font-size: 34pt;
+        line-height: .95;
+      }
+
+      .pdf-grid {
+        display: grid;
+        gap: 4mm;
+      }
+
+      .pdf-row,
+      .pdf-card {
+        break-inside: avoid;
+        border: 1px solid rgba(143, 106, 77, .18);
+        border-radius: 12px;
+        background: rgba(255, 255, 255, .52);
+      }
+
+      .pdf-row {
+        display: grid;
+        grid-template-columns: 52mm 1fr 13mm;
+        align-items: center;
+        gap: 6mm;
+        padding: 4mm;
+      }
+
+      .pdf-bar {
+        height: 4mm;
+        overflow: hidden;
+        border-radius: 999px;
+        background: #e5dbcf;
+      }
+
+      .pdf-bar span {
+        display: block;
+        height: 100%;
+        border-radius: inherit;
+        background: #9d6461;
+      }
+
+      .pdf-score {
+        display: grid;
+        place-items: center;
+        width: 12mm;
+        height: 12mm;
+        border: 1px solid rgba(216, 168, 165, .55);
+        border-radius: 999px;
+        color: #9d6461;
+        font-weight: 900;
+      }
+
+      .pdf-card {
+        padding: 5mm;
+      }
+
+      .pdf-card strong {
+        display: block;
+        margin-bottom: 2mm;
+        color: #4d4038;
+        font-size: 11pt;
+      }
+
+      .pdf-card p {
+        margin: 0;
+        white-space: pre-wrap;
+        color: #5d524a;
+        font-size: 10.5pt;
+        line-height: 1.45;
+      }
+    }
+  </style>
+</head>
+<body>
+  <main class="page">
+    <span class="float one" aria-hidden="true"></span>
+    <span class="float two" aria-hidden="true"></span>
+
+    <section class="hero" aria-label="Обложка книги">
+      <div class="hero-card" data-parallax>
+        <img class="hero-photo" src="masha.jpg" alt="Фотография Маши" onerror="this.onerror=null;this.src='https://images.unsplash.com/photo-1500530855697-b586d89ba3ee?auto=format&fit=crop&w=1800&q=82';">
+        <div class="hero-content">
+          <div class="date-note">9 июня 2026</div>
+          <h1>Книга рекордов Маши</h1>
+          <p class="hero-subtitle">Год, который стоит сохранить</p>
+          <button class="open-book" type="button" data-scroll="#intro">Открыть книгу</button>
+        </div>
+      </div>
+    </section>
+
+    <section class="section intro" id="intro">
+      <div class="container">
+        <div class="intro-card reveal">
+          <span class="section-kicker">Перед началом</span>
+          <p>Сегодня не нужно никуда спешить.<br>Просто вспомни год, который остаётся позади, и сохрани самые важные моменты.</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" aria-labelledby="rating-title">
+      <span class="paper-mark one" aria-hidden="true"></span>
+      <div class="container">
+        <header class="section-header reveal">
+          <span class="section-kicker">Нежная шкала года</span>
+          <h2 id="rating-title">Рейтинг года</h2>
+          <p>Поставь оценки так, как чувствуешь сейчас. Число появится после первого движения слайдера.</p>
+        </header>
+        <div class="ratings reveal" id="ratings"></div>
+      </div>
+    </section>
+
+    <section class="section" aria-labelledby="records-title">
+      <div class="container">
+        <header class="section-header reveal">
+          <span class="section-kicker">Маленькие победы</span>
+          <h2 id="records-title">Книга рекордов</h2>
+          <p>Каждая карточка открывается отдельно. Можно писать коротко, а можно оставить целую историю.</p>
+        </header>
+        <div class="record-grid" id="records"></div>
+      </div>
+    </section>
+
+    <section class="section" aria-labelledby="dreams-title">
+      <span class="paper-mark two" aria-hidden="true"></span>
+      <div class="container">
+        <header class="section-header reveal">
+          <span class="section-kicker">Следующая глава</span>
+          <h2 id="dreams-title">Немного помечтаем</h2>
+          <p>Тут не нужно выбирать идеальные ответы. Достаточно поймать первое честное направление.</p>
+        </header>
+        <div class="dream-list" id="dreams"></div>
+      </div>
+    </section>
+
+    <section class="section letter-section" aria-labelledby="letter-title">
+      <div class="container">
+        <div class="letter-card reveal">
+          <h2 id="letter-title">Привет, Маша из июня 2027</h2>
+          <textarea data-field="letter" placeholder="Напиши себе всё, что хочется сохранить до следующего июня."></textarea>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" aria-labelledby="final-title">
+      <div class="container">
+        <div class="final-card reveal">
+          <span class="section-kicker">Последняя строка</span>
+          <h2 id="final-title">Если бы этот год жизни был книгой, как бы она называлась?</h2>
+          <input class="book-title" data-field="bookTitle" type="text" placeholder="Название этой книги">
+          <div class="actions">
+            <button class="save-button" id="saveButton" type="button">Сохранить воспоминания</button>
+            <span class="save-note" id="saveNote" aria-live="polite">Сохранено в этой книге</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <div class="footer-space" aria-hidden="true"></div>
+  </main>
+
+  <section class="pdf-report" id="pdfReport" aria-hidden="true"></section>
+
+  <script>
+    const STORAGE_KEY = "mashaRecordBook2026";
+
+    const ratingItems = [
+      "Счастье",
+      "Спокойствие",
+      "Любовь",
+      "Отдых",
+      "Энергия",
+      "Приключения",
+      "Уверенность в себе",
+      "Самореализация"
+    ];
+
+    const recordItems = [
+      "🏆 Самый смелый поступок",
+      "🏆 Самое спонтанное решение",
+      "🏆 Самый смешной случай",
+      "🏆 Самая удачная покупка",
+      "🏆 Самая красивая поездка",
+      "🏆 Самое вкусное блюдо",
+      "🏆 Самый счастливый день",
+      "🏆 Самый красивый вид",
+      "🏆 Самый тёплый момент",
+      "🏆 Самое неожиданное событие",
+      "🏆 Главное достижение",
+      "🏆 Вещь, которой я горжусь",
+      "🏆 Чему я научилась за этот год",
+      "🏆 Что я хочу оставить в прошлом",
+      "🏆 Что я хочу взять в новый год жизни"
+    ];
+
+    const dreamItems = [
+      "Какая мечта сейчас кажется самой важной?",
+      "Что я хочу попробовать впервые?",
+      "Куда я хочу отправиться?",
+      "Что я хочу делать чаще?",
+      "Что приносит мне настоящее спокойствие?"
+    ];
+
+    const state = {
+      ratings: {},
+      touchedRatings: {},
+      records: {},
+      dreams: {},
+      letter: "",
+      bookTitle: "",
+      savedAt: ""
+    };
+
+    const ratingsRoot = document.getElementById("ratings");
+    const recordsRoot = document.getElementById("records");
+    const dreamsRoot = document.getElementById("dreams");
+    const saveButton = document.getElementById("saveButton");
+    const saveNote = document.getElementById("saveNote");
+    const pdfReport = document.getElementById("pdfReport");
+
+    function slug(value) {
+      return value
+        .toLowerCase()
+        .replace(/[🏆?]/g, "")
+        .trim()
+        .replace(/\s+/g, "_")
+        .replace(/[^а-яёa-z0-9_]/gi, "");
+    }
+
+    function loadState() {
+      try {
+        const saved = JSON.parse(localStorage.getItem(STORAGE_KEY) || "{}");
+        Object.assign(state, saved);
+      } catch (error) {
+        console.warn("Не получилось прочитать сохранённые ответы", error);
+      }
+    }
+
+    function persist() {
+      localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
+      updateFinalState();
+    }
+
+    function prettyData() {
+      return {
+        title: "Книга рекордов Маши 2026",
+        date: "9 июня 2026",
+        savedAt: state.savedAt || new Date().toISOString(),
+        ratings: state.ratings,
+        records: state.records,
+        dreams: state.dreams,
+        letterToFutureSelf: state.letter,
+        yearBookTitle: state.bookTitle
+      };
+    }
+
+    function escapeHtml(value) {
+      return String(value || "")
+        .replace(/&/g, "&amp;")
+        .replace(/</g, "&lt;")
+        .replace(/>/g, "&gt;")
+        .replace(/"/g, "&quot;")
+        .replace(/'/g, "&#039;");
+    }
+
+    function textOrEmpty(value) {
+      const text = String(value || "").trim();
+      return text ? escapeHtml(text) : "Пока без записи";
+    }
+
+    function rangePercent(value) {
+      return ((Number(value || 5) - 1) / 9) * 100;
+    }
+
+    function makeAlbumPage(heading = "") {
+      const page = document.createElement("section");
+      page.className = "album-page";
+
+      const content = document.createElement("div");
+      content.className = "album-content";
+
+      if (heading) {
+        const title = document.createElement("h2");
+        title.className = "album-heading";
+        title.textContent = heading;
+        content.appendChild(title);
+      }
+
+      const list = document.createElement("div");
+      list.className = "album-card-list";
+      content.appendChild(list);
+      page.appendChild(content);
+      return { page, list };
+    }
+
+    function makeCard(title, text) {
+      const card = document.createElement("article");
+      card.className = "album-card";
+      card.innerHTML = `<h3 class="album-card-title">${escapeHtml(title)}</h3><p class="album-card-text">${textOrEmpty(text)}</p>`;
+      return card;
+    }
+
+    function splitLongText(text, limit = 820) {
+      const clean = String(text || "").trim();
+      if (!clean) {
+        return [""];
+      }
+
+      const chunks = [];
+      let current = "";
+
+      clean.split(/\s+/).forEach((word) => {
+        const next = current ? `${current} ${word}` : word;
+        if (next.length > limit && current) {
+          chunks.push(current);
+          current = word;
+        } else {
+          current = next;
+        }
+      });
+
+      if (current) {
+        chunks.push(current);
+      }
+
+      return chunks;
+    }
+
+    function appendPaginatedCards(root, heading, cards) {
+      let { page, list } = makeAlbumPage(heading);
+      root.appendChild(page);
+
+      cards.forEach((card) => {
+        list.appendChild(card);
+        if (list.scrollHeight > 1440 && list.children.length > 1) {
+          list.removeChild(card);
+          ({ page, list } = makeAlbumPage(heading));
+          root.appendChild(page);
+          list.appendChild(card);
+        }
+      });
+    }
+
+    function buildAlbumPages() {
+      const data = prettyData();
+      const root = document.createElement("div");
+      root.className = "pdf-render-root";
+
+      const cover = document.createElement("section");
+      cover.className = "album-page";
+      cover.innerHTML = `
+        <span class="album-doodle one">✦</span>
+        <span class="album-doodle two">↗</span>
+        <span class="album-doodle three">♡</span>
+        <div class="album-content album-cover-content">
+          <div>
+            <div class="album-trophy">🏆</div>
+            <h1 class="album-title">Книга рекордов Маши</h1>
+            <p class="album-subtitle">Год, который стоит сохранить</p>
+            <p class="album-date">9 июня 2026</p>
+          </div>
+          <div class="album-sign">С любовью,<br>Серёжа ❤️</div>
+        </div>
+      `;
+      root.appendChild(cover);
+
+      const ratingPage = makeAlbumPage("Рейтинг года");
+      ratingPage.list.className = "album-rating-list";
+      ratingItems.forEach((label) => {
+        const id = slug(label);
+        const value = Number(data.ratings[id] || 5);
+        const cells = Array.from({ length: 10 }, (_, index) => `<span class="album-cell${index < value ? " filled" : ""}"></span>`).join("");
+        const row = document.createElement("article");
+        row.className = "album-rating";
+        row.innerHTML = `
+          <div class="album-rating-name">${escapeHtml(label)}</div>
+          <div class="album-scale">${cells}<span class="album-score">${value}/10</span></div>
+        `;
+        ratingPage.list.appendChild(row);
+      });
+      root.appendChild(ratingPage.page);
+
+      const recordCards = [];
+      recordItems.forEach((label, index) => {
+        const id = slug(label) || `record_${index + 1}`;
+        splitLongText(data.records[id]).forEach((part, partIndex) => {
+          recordCards.push(makeCard(partIndex ? `${label} · продолжение` : label, part));
+        });
+      });
+      appendPaginatedCards(root, "Книга рекордов", recordCards);
+
+      const dreamTitles = [
+        "✨ Какая мечта сейчас кажется самой важной",
+        "🌱 Что я хочу попробовать впервые",
+        "✈️ Куда я хочу отправиться",
+        "☀️ Что я хочу делать чаще",
+        "🕯️ Что приносит мне настоящее спокойствие"
+      ];
+      const dreamCards = dreamTitles.map((label, index) => makeCard(label, data.dreams[`dream_${index + 1}`]));
+      appendPaginatedCards(root, "Мечты нового года жизни", dreamCards);
+
+      const letterChunks = splitLongText(data.letterToFutureSelf, 1300);
+      const letterCards = letterChunks.map((part, index) => makeCard(index ? "Письмо себе через год · продолжение" : "Письмо себе через год", part));
+      appendPaginatedCards(root, "Привет, Маша из июня 2027", letterCards);
+
+      const final = document.createElement("section");
+      final.className = "album-page";
+      final.innerHTML = `
+        <span class="album-doodle one">✦</span>
+        <span class="album-doodle two">↗</span>
+        <div class="album-content album-final">
+          <div>
+            <h2 class="album-heading">Если бы этот год был книгой...</h2>
+            <div class="album-book-title">«${escapeHtml(data.yearBookTitle || "Название ещё впереди")}»</div>
+          </div>
+          <p class="album-message">Маша,
+
+я очень горжусь тобой.
+Спасибо за этот год.
+Спасибо за все воспоминания, которые мы уже успели создать вместе.
+
+Пусть впереди будет ещё больше спокойствия, счастья и моментов, которые захочется сохранить.
+
+❤️
+
+Серёжа</p>
+        </div>
+      `;
+      root.appendChild(final);
+
+      return root;
+    }
+
+    function bytesFromDataUrl(dataUrl) {
+      const base64 = dataUrl.split(",")[1];
+      const binary = atob(base64);
+      const bytes = new Uint8Array(binary.length);
+      for (let i = 0; i < binary.length; i += 1) {
+        bytes[i] = binary.charCodeAt(i);
+      }
+      return bytes;
+    }
+
+    function concatBytes(chunks) {
+      const total = chunks.reduce((sum, chunk) => sum + chunk.length, 0);
+      const result = new Uint8Array(total);
+      let offset = 0;
+      chunks.forEach((chunk) => {
+        result.set(chunk, offset);
+        offset += chunk.length;
+      });
+      return result;
+    }
+
+    function makePdf(jpegs, widthPx, heightPx) {
+      const encoder = new TextEncoder();
+      const chunks = [];
+      const offsets = [0];
+      const objects = [];
+      const pageWidth = 595.28;
+      const pageHeight = 841.89;
+
+      function ascii(text) {
+        return encoder.encode(text);
+      }
+
+      function addObject(id, parts) {
+        offsets[id] = chunks.reduce((sum, chunk) => sum + chunk.length, 0);
+        chunks.push(ascii(`${id} 0 obj\n`));
+        parts.forEach((part) => chunks.push(typeof part === "string" ? ascii(part) : part));
+        chunks.push(ascii("\nendobj\n"));
+      }
+
+      chunks.push(ascii("%PDF-1.4\n%\xE2\xE3\xCF\xD3\n"));
+
+      const pageIds = jpegs.map((_, index) => 3 + index * 3);
+      addObject(1, ["<< /Type /Catalog /Pages 2 0 R >>"]);
+      addObject(2, [`<< /Type /Pages /Kids [${pageIds.map((id) => `${id} 0 R`).join(" ")}] /Count ${jpegs.length} >>`]);
+
+      jpegs.forEach((imageBytes, index) => {
+        const pageId = 3 + index * 3;
+        const imageId = pageId + 1;
+        const contentId = pageId + 2;
+        const imageName = `Im${index + 1}`;
+        const stream = `q ${pageWidth} 0 0 ${pageHeight} 0 0 cm /${imageName} Do Q`;
+
+        addObject(pageId, [`<< /Type /Page /Parent 2 0 R /MediaBox [0 0 ${pageWidth} ${pageHeight}] /Resources << /XObject << /${imageName} ${imageId} 0 R >> >> /Contents ${contentId} 0 R >>`]);
+        addObject(imageId, [
+          `<< /Type /XObject /Subtype /Image /Width ${widthPx} /Height ${heightPx} /ColorSpace /DeviceRGB /BitsPerComponent 8 /Filter /DCTDecode /Length ${imageBytes.length} >>\nstream\n`,
+          imageBytes,
+          "\nendstream"
+        ]);
+        addObject(contentId, [`<< /Length ${stream.length} >>\nstream\n${stream}\nendstream`]);
+      });
+
+      const xrefOffset = chunks.reduce((sum, chunk) => sum + chunk.length, 0);
+      const objectCount = 2 + jpegs.length * 3;
+      let xref = `xref\n0 ${objectCount + 1}\n0000000000 65535 f \n`;
+      for (let i = 1; i <= objectCount; i += 1) {
+        xref += `${String(offsets[i]).padStart(10, "0")} 00000 n \n`;
+      }
+      xref += `trailer\n<< /Size ${objectCount + 1} /Root 1 0 R >>\nstartxref\n${xrefOffset}\n%%EOF`;
+      chunks.push(ascii(xref));
+
+      return new Blob([concatBytes(chunks)], { type: "application/pdf" });
+    }
+
+    function canvasRoundRect(ctx, x, y, width, height, radius) {
+      const r = Math.min(radius, width / 2, height / 2);
+      ctx.beginPath();
+      ctx.moveTo(x + r, y);
+      ctx.lineTo(x + width - r, y);
+      ctx.quadraticCurveTo(x + width, y, x + width, y + r);
+      ctx.lineTo(x + width, y + height - r);
+      ctx.quadraticCurveTo(x + width, y + height, x + width - r, y + height);
+      ctx.lineTo(x + r, y + height);
+      ctx.quadraticCurveTo(x, y + height, x, y + height - r);
+      ctx.lineTo(x, y + r);
+      ctx.quadraticCurveTo(x, y, x + r, y);
+      ctx.closePath();
+    }
+
+    function makeAlbumCanvas() {
+      const canvas = document.createElement("canvas");
+      canvas.width = 1240;
+      canvas.height = 1754;
+      const ctx = canvas.getContext("2d");
+      drawAlbumBackground(ctx);
+      return { canvas, ctx };
+    }
+
+    function drawAlbumBackground(ctx) {
+      ctx.fillStyle = "#f8f5f0";
+      ctx.fillRect(0, 0, 1240, 1754);
+
+      let gradient = ctx.createRadialGradient(190, 160, 10, 190, 160, 360);
+      gradient.addColorStop(0, "rgba(216, 168, 165, .24)");
+      gradient.addColorStop(1, "rgba(216, 168, 165, 0)");
+      ctx.fillStyle = gradient;
+      ctx.fillRect(0, 0, 1240, 1754);
+
+      gradient = ctx.createRadialGradient(1030, 230, 10, 1030, 230, 330);
+      gradient.addColorStop(0, "rgba(223, 201, 172, .28)");
+      gradient.addColorStop(1, "rgba(223, 201, 172, 0)");
+      ctx.fillStyle = gradient;
+      ctx.fillRect(0, 0, 1240, 1754);
+
+      ctx.strokeStyle = "rgba(143, 106, 77, .06)";
+      ctx.lineWidth = 1;
+      for (let x = 0; x <= 1240; x += 34) {
+        ctx.beginPath();
+        ctx.moveTo(x, 0);
+        ctx.lineTo(x, 1754);
+        ctx.stroke();
+      }
+      for (let y = 0; y <= 1754; y += 34) {
+        ctx.beginPath();
+        ctx.moveTo(0, y);
+        ctx.lineTo(1240, y);
+        ctx.stroke();
+      }
+
+      ctx.strokeStyle = "rgba(143, 106, 77, .14)";
+      ctx.lineWidth = 2;
+      canvasRoundRect(ctx, 36, 36, 1168, 1682, 34);
+      ctx.stroke();
+    }
+
+    function setFont(ctx, size, family = "Nunito", weight = 700) {
+      ctx.font = `${weight} ${size}px ${family}, Arial, sans-serif`;
+    }
+
+    function wrapText(ctx, text, maxWidth) {
+      const source = String(text || "").trim() || "Пока без записи";
+      const lines = [];
+
+      function splitLongWord(word) {
+        const parts = [];
+        let part = "";
+        Array.from(word).forEach((char) => {
+          const next = part + char;
+          if (ctx.measureText(next).width > maxWidth && part) {
+            parts.push(part);
+            part = char;
+          } else {
+            part = next;
+          }
+        });
+        if (part) {
+          parts.push(part);
+        }
+        return parts;
+      }
+
+      source.split(/\n+/).forEach((paragraph) => {
+        let line = "";
+        paragraph.split(/\s+/).forEach((word) => {
+          if (ctx.measureText(word).width > maxWidth) {
+            if (line) {
+              lines.push(line);
+              line = "";
+            }
+
+            splitLongWord(word).forEach((part) => {
+              if (ctx.measureText(part).width > maxWidth) {
+                lines.push(part);
+              } else if (!line) {
+                line = part;
+              } else if (ctx.measureText(`${line} ${part}`).width <= maxWidth) {
+                line = `${line} ${part}`;
+              } else {
+                lines.push(line);
+                line = part;
+              }
+            });
+            return;
+          }
+
+          const next = line ? `${line} ${word}` : word;
+          if (ctx.measureText(next).width > maxWidth && line) {
+            lines.push(line);
+            line = word;
+          } else {
+            line = next;
+          }
+        });
+        if (line) {
+          lines.push(line);
+        }
+      });
+      return lines;
+    }
+
+    function drawWrappedText(ctx, text, x, y, maxWidth, lineHeight, align = "left") {
+      const lines = wrapText(ctx, text, maxWidth);
+      const previousAlign = ctx.textAlign;
+      ctx.textAlign = align;
+      const drawX = align === "center" ? x + maxWidth / 2 : x;
+      lines.forEach((line, index) => ctx.fillText(line, drawX, y + index * lineHeight));
+      ctx.textAlign = previousAlign;
+      return lines.length * lineHeight;
+    }
+
+    function drawParagraphText(ctx, text, x, y, maxWidth, lineHeight, paragraphGap, align = "left") {
+      const previousAlign = ctx.textAlign;
+      ctx.textAlign = align;
+      const drawX = align === "center" ? x + maxWidth / 2 : x;
+      let cursor = y;
+
+      String(text || "")
+        .trim()
+        .split(/\n\s*\n/)
+        .forEach((paragraph) => {
+          const lines = wrapText(ctx, paragraph, maxWidth);
+          lines.forEach((line) => {
+            ctx.fillText(line, drawX, cursor);
+            cursor += lineHeight;
+          });
+          cursor += paragraphGap;
+        });
+
+      ctx.textAlign = previousAlign;
+      return cursor - y;
+    }
+
+    function textHeight(ctx, text, maxWidth, lineHeight) {
+      return wrapText(ctx, text, maxWidth).length * lineHeight;
+    }
+
+    function drawAlbumHeading(ctx, heading) {
+      ctx.fillStyle = "#6f4a3c";
+      setFont(ctx, 76, "Caveat", 700);
+      drawWrappedText(ctx, heading, 78, 140, 960, 74);
+    }
+
+    function drawCardOnCanvas(ctx, card, x, y, width, height) {
+      ctx.fillStyle = "rgba(255, 250, 241, .78)";
+      canvasRoundRect(ctx, x, y, width, height, 28);
+      ctx.fill();
+      ctx.strokeStyle = "rgba(143, 106, 77, .16)";
+      ctx.lineWidth = 2;
+      ctx.stroke();
+
+      ctx.fillStyle = "#4d4038";
+      setFont(ctx, 27, "Nunito", 900);
+      const titleHeight = drawWrappedText(ctx, card.title, x + 30, y + 48, width - 60, 34);
+
+      ctx.fillStyle = "#5d524a";
+      setFont(ctx, 24, "Nunito", 500);
+      drawWrappedText(ctx, card.text, x + 30, y + 64 + titleHeight, width - 60, 35);
+    }
+
+    function cardHeight(ctx, card, width) {
+      setFont(ctx, 27, "Nunito", 900);
+      const title = textHeight(ctx, card.title, width - 60, 34);
+      setFont(ctx, 24, "Nunito", 500);
+      const text = textHeight(ctx, card.text, width - 60, 35);
+      return Math.max(146, 82 + title + text);
+    }
+
+    function canvasToJpegBytes(canvas) {
+      return bytesFromDataUrl(canvas.toDataURL("image/jpeg", .94));
+    }
+
+    function drawCoverPage() {
+      const { canvas, ctx } = makeAlbumCanvas();
+
+      ctx.fillStyle = "rgba(157, 100, 97, .35)";
+      setFont(ctx, 64, "Caveat", 700);
+      ctx.save();
+      ctx.translate(170, 220);
+      ctx.rotate(-.18);
+      ctx.fillText("✦", 0, 0);
+      ctx.restore();
+      ctx.save();
+      ctx.translate(1030, 300);
+      ctx.rotate(.16);
+      ctx.fillText("↗", 0, 0);
+      ctx.restore();
+      ctx.save();
+      ctx.translate(180, 1420);
+      ctx.rotate(.13);
+      ctx.fillText("♡", 0, 0);
+      ctx.restore();
+
+      ctx.fillStyle = "#6f4a3c";
+      setFont(ctx, 88, "Nunito", 800);
+      ctx.textAlign = "center";
+      ctx.fillText("🏆", 620, 580);
+
+      setFont(ctx, 122, "Caveat", 700);
+      drawWrappedText(ctx, "Книга рекордов Маши", 210, 720, 820, 112, "center");
+
+      ctx.fillStyle = "#4f453e";
+      setFont(ctx, 32, "Nunito", 800);
+      ctx.fillText("Год, который стоит сохранить", 620, 980);
+
+      ctx.fillStyle = "#7c5544";
+      setFont(ctx, 44, "Caveat", 700);
+      ctx.fillText("9 июня 2026", 620, 1060);
+      ctx.fillText("С любовью,", 620, 1500);
+      ctx.fillText("Серёжа ❤️", 620, 1555);
+
+      ctx.textAlign = "left";
+      return canvasToJpegBytes(canvas);
+    }
+
+    function drawRatingsPage(data) {
+      const { canvas, ctx } = makeAlbumCanvas();
+      drawAlbumHeading(ctx, "Рейтинг года");
+      let y = 230;
+      ratingItems.forEach((label) => {
+        const id = slug(label);
+        const value = Number(data.ratings[id] || 5);
+        ctx.fillStyle = "rgba(255, 250, 241, .78)";
+        canvasRoundRect(ctx, 78, y, 1084, 135, 26);
+        ctx.fill();
+        ctx.strokeStyle = "rgba(143, 106, 77, .14)";
+        ctx.lineWidth = 2;
+        ctx.stroke();
+
+        ctx.fillStyle = "#4d4038";
+        setFont(ctx, 27, "Nunito", 900);
+        ctx.fillText(label, 108, y + 49);
+
+        for (let i = 0; i < 10; i += 1) {
+          ctx.fillStyle = i < value ? "#9d6461" : "#e5dbcf";
+          canvasRoundRect(ctx, 108 + i * 42, y + 78, 32, 20, 5);
+          ctx.fill();
+        }
+
+        ctx.fillStyle = "#9d6461";
+        setFont(ctx, 25, "Nunito", 900);
+        ctx.fillText(`${value}/10`, 555, y + 96);
+        y += 155;
+      });
+      return canvasToJpegBytes(canvas);
+    }
+
+    function drawCardPages(heading, cards) {
+      const pages = [];
+      let page = makeAlbumCanvas();
+      let { canvas, ctx } = page;
+      drawAlbumHeading(ctx, heading);
+      let y = 230;
+
+      cards.forEach((card) => {
+        let height = cardHeight(ctx, card, 1084);
+        if (height > 1300) {
+          height = 1300;
+        }
+        if (y + height > 1660 && y > 230) {
+          pages.push(canvasToJpegBytes(canvas));
+          page = makeAlbumCanvas();
+          canvas = page.canvas;
+          ctx = page.ctx;
+          drawAlbumHeading(ctx, heading);
+          y = 230;
+        }
+
+        drawCardOnCanvas(ctx, card, 78, y, 1084, height);
+        y += height + 30;
+      });
+
+      pages.push(canvasToJpegBytes(canvas));
+      return pages;
+    }
+
+    function drawFinalPage(data) {
+      const { canvas, ctx } = makeAlbumCanvas();
+      ctx.fillStyle = "rgba(157, 100, 97, .35)";
+      setFont(ctx, 64, "Caveat", 700);
+      ctx.textAlign = "center";
+      ctx.fillText("✦", 175, 245);
+      ctx.fillText("↗", 1030, 300);
+
+      ctx.fillStyle = "#6f4a3c";
+      setFont(ctx, 78, "Caveat", 700);
+      drawWrappedText(ctx, "Если бы этот год был книгой...", 190, 250, 860, 78, "center");
+      setFont(ctx, 78, "Caveat", 700);
+      drawWrappedText(ctx, `«${data.yearBookTitle || "Название ещё впереди"}»`, 180, 520, 880, 82, "center");
+
+      ctx.fillStyle = "#4f453e";
+      setFont(ctx, 31, "Nunito", 600);
+      drawParagraphText(ctx, `Если ты сейчас читаешь это, значит нашёлся момент остановиться и посмотреть на этот год.
+
+Я знаю, что сейчас тебе хочется больше тишины и спокойствия.
+
+И мне хочется, чтобы в новом году жизни у тебя было больше того, что делает тебя счастливой.
+
+Я очень горжусь тобой.
+
+Серёжа ❤️`, 220, 1060, 800, 54, 26, "center");
+      ctx.textAlign = "left";
+      return canvasToJpegBytes(canvas);
+    }
+
+    async function renderAlbumToJpegs() {
+      const data = prettyData();
+      const jpegs = [drawCoverPage(), drawRatingsPage(data)];
+
+      const recordCards = [];
+      recordItems.forEach((label, index) => {
+        const id = slug(label) || `record_${index + 1}`;
+        splitLongText(data.records[id], 780).forEach((part, partIndex) => {
+          recordCards.push({ title: partIndex ? `${label} · продолжение` : label, text: part });
+        });
+      });
+      jpegs.push(...drawCardPages("Книга рекордов", recordCards));
+
+      const dreamTitles = [
+        "✨ Какая мечта сейчас кажется самой важной",
+        "🌱 Что я хочу попробовать впервые",
+        "✈️ Куда я хочу отправиться",
+        "☀️ Что я хочу делать чаще",
+        "🕯️ Что приносит мне настоящее спокойствие"
+      ];
+      const dreamCards = dreamTitles.map((title, index) => ({ title, text: data.dreams[`dream_${index + 1}`] }));
+      jpegs.push(...drawCardPages("Мечты нового года жизни", dreamCards));
+
+      const letterCards = splitLongText(data.letterToFutureSelf, 950).map((text, index) => ({
+        title: index ? "Письмо себе через год · продолжение" : "Письмо себе через год",
+        text
+      }));
+      jpegs.push(...drawCardPages("Привет, Маша из июня 2027", letterCards));
+      jpegs.push(drawFinalPage(data));
+      return jpegs;
+    }
+
+    async function downloadPdf() {
+      saveButton.disabled = true;
+      saveNote.textContent = "Собираю красивую PDF-книгу...";
+      saveNote.classList.add("visible");
+
+      try {
+        await document.fonts.ready;
+        const jpegs = await renderAlbumToJpegs();
+
+        const blob = makePdf(jpegs, 1240, 1754);
+        const url = URL.createObjectURL(blob);
+        const link = document.createElement("a");
+        link.href = url;
+        link.download = "kniga-rekordov-mashi-2026.pdf";
+        document.body.appendChild(link);
+        link.click();
+        link.remove();
+        setTimeout(() => URL.revokeObjectURL(url), 1000);
+
+        saveNote.textContent = "PDF скачан";
+        setTimeout(() => saveNote.classList.remove("visible"), 2600);
+      } catch (error) {
+        console.error(error);
+        saveNote.textContent = "Не получилось собрать PDF. Попробуй ещё раз.";
+      } finally {
+        saveButton.disabled = false;
+      }
+    }
+
+    function updateFinalState() {
+      const hasTitle = state.bookTitle.trim().length > 0;
+      saveButton.classList.toggle("visible", hasTitle);
+    }
+
+    function buildRatings() {
+      ratingsRoot.innerHTML = ratingItems.map((label) => {
+        const id = slug(label);
+        const value = state.ratings[id] || 5;
+        const touched = state.touchedRatings[id] ? " touched" : "";
+        return `
+          <div class="rating-row${touched}" data-rating-row="${id}">
+            <label for="rating-${id}">${label}</label>
+            <input id="rating-${id}" data-rating="${id}" type="range" min="1" max="10" value="${value}" style="--value: ${rangePercent(value)}%">
+            <span class="rating-value" data-rating-value="${id}">${value}</span>
+          </div>
+        `;
+      }).join("");
+    }
+
+    function buildRecords() {
+      recordsRoot.innerHTML = recordItems.map((label, index) => {
+        const id = slug(label) || `record_${index + 1}`;
+        const value = state.records[id] || "";
+        return `
+          <details class="record-card reveal">
+            <summary>${label}</summary>
+            <div class="record-body">
+              <textarea data-record="${id}" placeholder="Что хочется вспомнить про это?">${value}</textarea>
+            </div>
+          </details>
+        `;
+      }).join("");
+    }
+
+    function buildDreams() {
+      dreamsRoot.innerHTML = dreamItems.map((label, index) => {
+        const id = `dream_${index + 1}`;
+        const value = state.dreams[id] || "";
+        return `
+          <div class="dream-item reveal">
+            <label for="${id}">${label}</label>
+            <textarea id="${id}" data-dream="${id}" placeholder="Можно одним предложением. Можно целой страницей.">${value}</textarea>
+          </div>
+        `;
+      }).join("");
+    }
+
+    function bindInputs() {
+      document.querySelectorAll("[data-rating]").forEach((input) => {
+        input.addEventListener("input", () => {
+          const id = input.dataset.rating;
+          state.ratings[id] = Number(input.value);
+          state.touchedRatings[id] = true;
+          input.style.setProperty("--value", `${rangePercent(input.value)}%`);
+          document.querySelector(`[data-rating-value="${id}"]`).textContent = input.value;
+          document.querySelector(`[data-rating-row="${id}"]`).classList.add("touched");
+          persist();
+        });
+      });
+
+      document.querySelectorAll("[data-record]").forEach((textarea) => {
+        textarea.addEventListener("input", () => {
+          state.records[textarea.dataset.record] = textarea.value;
+          persist();
+        });
+      });
+
+      document.querySelectorAll("[data-dream]").forEach((textarea) => {
+        textarea.addEventListener("input", () => {
+          state.dreams[textarea.dataset.dream] = textarea.value;
+          persist();
+        });
+      });
+
+      document.querySelectorAll("[data-field]").forEach((field) => {
+        const key = field.dataset.field;
+        field.value = state[key] || "";
+        field.addEventListener("input", () => {
+          state[key] = field.value;
+          persist();
+        });
+      });
+    }
+
+    function setupReveal() {
+      const observer = new IntersectionObserver((entries) => {
+        entries.forEach((entry) => {
+          if (entry.isIntersecting) {
+            entry.target.classList.add("visible");
+            observer.unobserve(entry.target);
+          }
+        });
+      }, { threshold: .16 });
+
+      document.querySelectorAll(".reveal").forEach((element) => observer.observe(element));
+    }
+
+    function setupScroll() {
+      document.querySelectorAll("[data-scroll]").forEach((button) => {
+        button.addEventListener("click", () => {
+          document.querySelector(button.dataset.scroll).scrollIntoView({ behavior: "smooth", block: "start" });
+        });
+      });
+
+    }
+
+    saveButton.addEventListener("click", async () => {
+      state.savedAt = new Date().toISOString();
+      persist();
+      await downloadPdf();
+    });
+
+    loadState();
+    buildRatings();
+    buildRecords();
+    buildDreams();
+    bindInputs();
+    setupReveal();
+    setupScroll();
+    updateFinalState();
+
+    if (state.savedAt) {
+      saveNote.textContent = "Черновик уже ждёт тебя здесь";
+      saveNote.classList.add("visible");
+      setTimeout(() => saveNote.classList.remove("visible"), 2600);
+    }
+  </script>
+</body>
+</html>
